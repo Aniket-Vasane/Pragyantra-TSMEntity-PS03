@@ -52,32 +52,84 @@ graph TD
 | **ML Engine** | FastAPI, Python, XGBoost, SHAP, Scikit-learn, Pandas |
 | **Third-Party** | Google Gemini API, Brevo (SMTP), Lucide Icons |
 
-## ⚙️ Getting Started
+## ⚙️ Requirements
 
-### 1. ML Intelligence Engine
+- **Java 17+** and Maven
+- **Node.js 18+** 
+- **Python 3.10+**
+- **PostgreSQL 14+**
+- API Keys: Google Gemini App Key, Brevo SMTP credentials
+
+---
+
+## 🚀 Step-by-step Setup Guide
+
+### 1. Database Setup
+Ensure PostgreSQL is installed and running. Apply the setup script:
+```bash
+# Log in to your psql console
+psql -U postgres
+```
+```sql
+-- Inside PostgreSQL terminal:
+CREATE DATABASE credit_scoring;
+\c credit_scoring
+-- Execute the setup script
+\i backend/database_setup.sql
+```
+
+### 2. Environment Variables Configuration
+For security, credentials are not committed. Set the corresponding environment variables for the backend and frontend.
+
+**Backend configurations**:
+Export the following environment variables (or supply them in IntelliJ/Eclipse).
+```bash
+export SMTP_PASSWORD="your_brevo_smtp_password"
+export GEMINI_API_KEY="your_gemini_api_key"
+export JWT_SECRET="your_custom_jwt_secret_optional"
+```
+
+**Frontend configuration**:
+Create a `.env` file inside the `frontend/` directory:
+```env
+VITE_GEMINI_API_KEY=your_gemini_api_key_here
+```
+
+### 3. ML Intelligence Engine Configuration
+Our FastAPI Machine Learning module powers behavioral analytics.
 ```bash
 cd ml
+# Create a virtual environment (recommended)
+python -m venv venv
+# Activate the environment (Windows: `venv\Scripts\activate`)
+source venv/bin/activate
+# Install requirements
 pip install -r utils/requirements.txt
-# Generate models if not present
+
+# Initial Setup: Process synthetic data, train the baseline models and serialize them into .pkl 
 python main.py 
-# Run the API
+
+# Start up the Inference FastAPI service on localhost:8000
 python api.py
 ```
 
-### 2. Spring Boot Backend
-- Ensure **PostgreSQL** is running and a database named `credit_scoring` is created.
-- Update `application.yml` with your credentials.
-- Run the Maven project:
+### 4. Running the Spring Boot Backend
+Ensure your database `credit_scoring` is up and ML FastAPI is running on `port 8000`.
 ```bash
+cd backend
+# Ensure variables are exported in this shell instance
 ./mvnw spring-boot:run
 ```
+*The Spring application will boot up at default port `8080`.*
 
-### 3. Frontend Application
+### 5. Running the React Frontend
+Open a new terminal session.
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
+*The app will start usually on `localhost:5173`. Default Super Admin login available inside the SQL setup script.*
 
 ## 📈 Future Roadmap
 - [ ] **Blockchain Integration**: Decentralized identity verification for faster KYC.

@@ -1,74 +1,88 @@
-# Pragyantra-TSMEntity-PS03
+# CreditBridge: AI-Powered Financial Inclusion for the Credit Invisible
 
-## Overview
-This is the frontend documentation for the Pragyantra Hackathon project. The application presents a modern, high-performance web platform focused on financial insights, loan detection, and scheme matching. It features a highly interactive, animated user interface with smooth scrolling experiences.
+[![Hackathon](https://img.shields.io/badge/Hackathon-Pragyantra--2026-blueviolet)](https://github.com/Aniket-Vasane/Pragyantra-TSMEntity-PS03)
+[![Tech Stack](https://img.shields.io/badge/Stack-React%20%7C%20Spring%20Boot%20%7C%20FastAPI-blue)](https://github.com)
 
-## Tech Stack
-- **Framework:** React 19 + Vite
-- **Language:** TypeScript
-- **Styling:** Tailwind CSS 4
-- **Routing:** React Router v7
-- **Animations:** Framer Motion, GSAP, Anime.js, and Lenis (for smooth vertical scrolling)
-- **Data Visualization:** Recharts
-- **Icons:** Lucide React
+## 🚀 The Vision
+In today's economy, millions of creditworthy individuals are "credit invisible"—they lack the traditional history (CIBIL/FICO) required for institutional loans. **CreditBridge** solves this by leveraging **Behavioral AI Analytics** to assess creditworthiness based on alternative data points like income stability, spending patterns, and savings ratios.
 
-## Application Architecture & Features
-The app implements robust Role-Based Access Control (RBAC) supporting three primary user flows through a centralized `AuthContext`:
+## 🛠️ System Architecture
 
-### 1. General User Portal
-- **Authentication:** Login, Signup, and Password Management.
-- **Onboarding:** Seamless profile setup for new users.
-- **Dashboard:** Centralized overview of user statistics and financial activities.
-- **Financial DNA (`/dna`):** Deep-dive analysis of user financial health.
-- **Scheme Matcher (`/schemes`):** Algorithmic matching of users to beneficial financial schemes.
-- **Loan Detector (`/loan-detector`):** Tools and metrics regarding loan eligibility and parameters.
+```mermaid
+graph TD
+    User((User / Admin)) -->|React 19 Frontend| FE[Vite App]
+    FE -->|REST API / JWT| BE[Spring Boot Backend]
+    BE -->|PostgreSQL| DB[(PostgreSQL)]
+    BE -->|Scoring Request| ML[FastAPI ML Engine]
+    ML -->|Behavioral Analysis| XGB[XGBoost Model]
+    ML -->|Explainability| SHAP[SHAP Explainer]
+    BE -->|Email Alerts| SMTP[SMTP/Brevo]
+    BE -->|AI Insights| GEMINI[Gemini AI]
+```
 
-### 2. Bank Admin Portal (Role: `BANK_ADMIN`)
-- **Admin Dashboard:** High-level metrics for bank administrators.
-- **Applicant Scoring:** Evaluation and scoring for individual applicants.
-- **Loan Applications:** Management and tracking of incoming loan requests.
+## ✨ Key Features
 
-### 3. Super Admin Portal (Role: `SUPER_ADMIN`)
-- **Super Admin Dashboard:** Global system overview.
-- **Branch Management:** Tools to manage various banking branches.
-- **Admin Management:** Management of Bank Admin accounts and permissions.
+### 🧠 Behavioral Scoring Engine (ML)
+- **Invisible User Underwriting**: Predicts credit scores for users without traditional credit history.
+- **Advanced Risk Metrics**: Calculates Probability of Default (PD) and Confidence Scores.
+- **SHAP-based Explainability**: Provides transparent "Top Factors" that influenced the AI's decision.
+- **Max Loan Recommendation**: Algorithmic determination of safe lending limits.
 
-## Directory Structure
-- `src/api/` - Contains API service integrations and configuration.
-- `src/assets/` - Static assets, images, and brand elements.
-- `src/components/` - Reusable UI components (e.g., `Navbar`, `Sidebar`, `ProtectedRoute`).
-- `src/context/` - Global state providers and context (e.g., `AuthContext`).
-- `src/pages/` - Top-level route components for the varying user personas.
-- `src/utils/` - Shared utility functions and helpers.
+### 💼 Multi-Role Dashboards
+- **User Portal**: Track financial health, view "Financial DNA," and discover matched schemes.
+- **Bank Admin**: Seamlessly evaluate loan applications and view AI-driven risk assessments.
+- **Super Admin**: Monitor global branch performance and manage system-wide access metrics.
 
-## Getting Started
+### 💎 Modern UI/UX
+- **Smooth Interaction**: Integrated **Lenis** smooth scrolling and **GSAP/Framer Motion** animations.
+- **Data Visualization**: Rich, interactive charts using **Recharts** to visualize financial DNA.
+- **Responsive Design**: Built with **Tailwind CSS 4** for a premium, mobile-first experience.
 
-### Prerequisites
-- Node.js (version 18+ recommended)
-- npm or yarn
+### 🛡️ Secure & Scalable Backend
+- **Spring Boot 3**: Robust service architecture with JWT-based session management.
+- **RBAC**: Fine-grained Role-Based Access Control for bank-grade security.
+- **AI Integration**: Leverages Google Gemini for deep financial insights and automated reports.
 
-### Installation
-1. Switch to the frontend directory:
-   ```bash
-   cd frontend
-   ```
-2. Install the necessary dependencies:
-   ```bash
-   npm install
-   ```
+## 💻 Tech Stack
 
-### Development Server
-Run the local Vite development server:
+| Component | technologies |
+| :--- | :--- |
+| **Frontend** | React 19, Vite, Tailwind CSS 4, Framer Motion, GSAP, Recharts |
+| **Backend** | Spring Boot, Java, PostgreSQL, Spring Security (JWT), Hibernate |
+| **ML Engine** | FastAPI, Python, XGBoost, SHAP, Scikit-learn, Pandas |
+| **Third-Party** | Google Gemini API, Brevo (SMTP), Lucide Icons |
+
+## ⚙️ Getting Started
+
+### 1. ML Intelligence Engine
 ```bash
+cd ml
+pip install -r utils/requirements.txt
+# Generate models if not present
+python main.py 
+# Run the API
+python api.py
+```
+
+### 2. Spring Boot Backend
+- Ensure **PostgreSQL** is running and a database named `credit_scoring` is created.
+- Update `application.yml` with your credentials.
+- Run the Maven project:
+```bash
+./mvnw spring-boot:run
+```
+
+### 3. Frontend Application
+```bash
+cd frontend
+npm install
 npm run dev
 ```
 
-### Production Build
-Create a minified production build:
-```bash
-npm run build
-```
-To test the production build locally:
-```bash
-npm run preview
-```
+## 📈 Future Roadmap
+- [ ] **Blockchain Integration**: Decentralized identity verification for faster KYC.
+- [ ] **Real-time SMS Integration**: Instant loan approval notifications.
+- [ ] **Enhanced Geo-Scoring**: Incorporating regional economic stability metrics into the ML model.
+
+---
+Developed with ❤️ for **Pragyantra Hackathon 2026**
